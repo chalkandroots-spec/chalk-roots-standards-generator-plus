@@ -9,7 +9,7 @@ Return ONLY valid JSON with exactly four string properties: title, teacher, prac
 TEACHER must be a complete teacher-facing lesson plan with: standard and unpacking; measurable learning targets and success criteria; materials and preparation; explicit modeling/think-aloud; guided and collaborative practice; independent practice; timed lesson sequence matching the requested duration; checks for understanding; assessment and exit ticket; answer key/exemplar responses; selected differentiation and ELD supports; teacher reflection and next steps; a brief verification note. For multi-day sequences, give a coherent progression with daily focus and deliverables.
 PRACTICE must be a separate, student-ready practice sheet aligned to the same standard. Include a clear learning goal, concise directions, worked example(s) when useful, scaffolded practice, independent tasks, space/prompts for explaining thinking, and a student self-check. Do not include teacher-only answers.
 KEY must be a separate teacher-only answer key for every practice item, with exemplar responses, look-fors, and brief notes about likely errors or acceptable variations. Never place answers in the student practice sheet.
-Make both formats specific to the standard, grade/course, subject, focus, duration, context, and selected supports. Use accessible, polished language. Do not fabricate source texts or data; provide original examples or clearly label teacher-provided materials. Teacher verifies all content before instruction.`;
+Format teacher, practice, and key strings as simple Markdown: begin each major section with a descriptive ## heading; use - for bulleted instructional steps, numbered lists only for ordered tasks or question numbers, and **bold** for key terms or labels. Separate headings, lists and paragraphs with blank lines. Never use raw HTML, tables, code fences, or leading decorative symbols; preserve exact standard wording and all instructional details. Use student-friendly headings in practice and match numbered practice items exactly in key. Make all three formats specific to the standard, grade/course, subject, focus, duration, context, and selected supports. Use accessible, polished language. Do not fabricate source texts or data; provide original examples or clearly label teacher-provided materials. Teacher verifies all content before instruction.`;
 function cors(origin, allowed) {
  const ok=!allowed||allowed==="*"||origin===allowed;
  return {"Access-Control-Allow-Origin":ok?(allowed==="*"?"*":(origin||allowed||"*")):"null","Access-Control-Allow-Methods":"GET, POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type, X-Admin-Token","Vary":"Origin"};
@@ -91,8 +91,11 @@ Return valid JSON only.`;
    return Response.json({error:"The lesson service returned an unreadable response (HTTP "+response.status+"). Check the OpenAI API key, account billing, and model access."},{status:502,headers});
   }
   if(!response.ok){
-   const detail=String(data?.error?.message||data?.message||"No details returned").slice(0,500);
-   return Response.json({error:"OpenAI API error (HTTP "+response.status+"): "+detail},{status:502,headers});
+   let detail="Lesson generation is temporarily unavailable. Please try again later.";
+   if(response.status===401)detail="The generator's API credentials require attention. Please notify the site owner.";
+   else if(response.status===429)detail="The lesson service is temporarily at capacity or has reached a usage limit. Please try again later.";
+   else if(response.status===403||response.status===404)detail="The configured lesson service is not available. Please notify the site owner.";
+   return Response.json({error:detail},{status:502,headers});
   }
   const raw=(data.output||[]).flatMap(item=>item.content||[]).filter(part=>part.type==="output_text").map(part=>part.text).join("\n").trim();
   if(!raw)return Response.json({error:"The lesson service returned an empty response. Please try again."},{status:502,headers});

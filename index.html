@@ -20,6 +20,39 @@
 /* Readable working text at desktop and tablet sizes. */
 .field label,.supports legend,.supports label{font-size:12px}input[type=text],input[type=search],select,textarea{font-size:12px}.field small{font-size:10px}.standard-preview{font-size:11px}.card-top h3{font-size:15px}.card-top p{font-size:11px}.lesson-section .section-body{font-size:13px}.lesson-section h3{font-size:13px}.result-heading>p{font-size:12px}.alignment-note{font-size:10px}.small-button{font-size:11px}.result-tabs button{font-size:12px}.mode-tabs button{font-size:11px}.custom-intro{font-size:11px}.nav{font-size:12px}.ai-status{font-size:11px}.field label span,.supports legend span{font-size:10px}.form-footnote{font-size:9px}.sources{font-size:10px}
 @media(max-width:680px){.nav{font-size:10px}.ai-status{font-size:10px}}
+
+/* Readable, classroom-ready lesson output; preserves the existing studio layout. */
+#lesson-content{padding:20px 25px 25px;min-width:0;color:#293c30;font-size:15px;line-height:1.68;overflow-wrap:anywhere}
+#lesson-content .lesson-tab-heading{font:700 24px/1.25 var(--serif);color:#294d3d;margin:0 0 18px;padding-bottom:12px;border-bottom:2px solid #d9b66a}
+#lesson-content .lesson-block{margin:0 0 16px;padding:16px 18px 18px;background:#f1f5e9;border:1px solid #d6e2ca;border-left:5px solid #7a9872;border-radius:9px}
+#lesson-content .lesson-block:nth-of-type(even){background:#faf3e4;border-color:#eadcc2;border-left-color:#d9b66a}
+#lesson-content[data-format="practice"] .lesson-block{background:#fff3df;border-color:#edddc3;border-left-color:#bc8056}
+#lesson-content[data-format="practice"] .lesson-block:nth-of-type(even){background:#f8f1df;border-left-color:#d9b66a}
+#lesson-content[data-format="key"] .lesson-block{background:#e8efdf;border-color:#ccdcbf;border-left-color:#56795f}
+#lesson-content[data-format="key"] .lesson-block:nth-of-type(even){background:#f3ecd9;border-left-color:#c8a65d}
+#lesson-content .lesson-block h4{font-size:17px;line-height:1.35;font-weight:800;color:#fff7e8;background:#294d3d;margin:-16px -18px 13px;padding:12px 16px;border-radius:4px 7px 0 0}#lesson-content[data-format="plan"] .lesson-block:nth-of-type(even) h4{background:#496c49}#lesson-content[data-format="practice"] .lesson-block h4{background:#a84f2b}#lesson-content[data-format="practice"] .lesson-block:nth-of-type(even) h4{background:#8c3e22}#lesson-content[data-format="key"] .lesson-block h4{background:#835c20}#lesson-content[data-format="key"] .lesson-block:nth-of-type(even) h4{background:#60502c}
+#lesson-content .lesson-block p{margin:0 0 10px;white-space:pre-wrap}
+#lesson-content .lesson-block :last-child{margin-bottom:0}
+#lesson-content .lesson-block ul,#lesson-content .lesson-block ol{padding-left:23px;margin:0 0 12px}
+#lesson-content .lesson-block li{margin:5px 0;padding-left:3px}
+#lesson-content .lesson-block li::marker{color:#596e44;font-weight:800}
+#lesson-content .lesson-block strong{font-weight:800;color:#294d3d}
+#lesson-content[data-format="practice"] .lesson-block strong{color:#85451f}
+#lesson-content .lesson-editor{width:100%;min-height:320px;resize:vertical;box-sizing:border-box;padding:14px;font-size:15px;line-height:1.65;color:#293c30;border:2px solid #94a987;border-radius:8px;background:#f7f3e7}
+.result-tabs{padding:0 8px}
+.result-tabs button{font-size:13px;font-weight:700;min-height:48px;padding:10px 4px;color:#546855}
+.result-tabs [aria-selected=true]{background:#294d3d;color:#fff7e8;border-bottom:3px solid #214533;font-weight:800}
+.result-tabs [data-tab="practice"][aria-selected=true]{background:#a84f2b;border-color:#803b20;color:#fff7e8}
+.result-tabs [data-tab="key"][aria-selected=true]{background:#835c20;border-color:#60502c;color:#fff7e8}
+.result-heading h2{font-weight:700}
+.result-heading>p,.standard-preview,.alignment-note,.sources,.edit-row{font-size:13px;color:#435b43}
+.standard-preview strong{font-weight:800;font-size:14px}
+.small-button{min-height:42px;font-size:12px;font-weight:650}
+.sources a{font-weight:700;text-decoration:underline;color:#345b3e;overflow-wrap:anywhere}
+.library-card h3{font-weight:700}
+.library-card p{font-size:14px;color:#35483b;line-height:1.6}
+@media(max-width:680px){#lesson-content{padding:16px 12px 20px;font-size:15px}#lesson-content .lesson-block{padding:13px 12px 14px;margin-bottom:12px}#lesson-content .lesson-block h4{font-size:17px;margin:-13px -12px 12px;padding:10px 12px}#lesson-content .lesson-tab-heading{font-size:22px}.result-tabs button{font-size:12px}.result-heading,.result-toolbar{padding-left:14px;padding-right:14px}.edit-row{padding-left:14px;padding-right:14px}.sources{padding-left:14px;padding-right:14px}}
+
 </style>
 </head>
 <body>
@@ -221,13 +254,53 @@ async function searchStandards(){
  const exact=standards.find(s=>s.code.toLowerCase()===q.toLowerCase());if(exact)chooseStandard(exact);
  }catch(e){$('standard-preview').textContent=e.message;selected=null;}
 }
-function chooseStandard(s){selected=s;$('standard').value=s.code;$('standard-select').value=s.code;$('standard-preview').innerHTML='<strong>'+esc(s.code)+' · '+esc(s.title||'Standard')+'</strong><br>'+esc(s.wording)+'<br><small>'+esc(s.framework)+' · '+esc(s.jurisdiction)+' · '+esc(s.strand)+'</small>';$('generate').disabled=false;}
-function currentTab(){document.querySelectorAll('[data-tab]').forEach(b=>{b.classList.toggle('selected',b.dataset.tab===tab);b.setAttribute('aria-selected',String(b.dataset.tab===tab));});}
-function renderTab(){currentTab();const key=tab==='plan'?'teacher':tab==='practice'?'practice':'key',box=$('lesson-content');box.replaceChildren();const h=document.createElement('h3');h.textContent=tab==='plan'?'Lesson Plan':tab==='practice'?'Student Practice':'Teacher Key';const p=document.createElement('p');p.className='section-body';p.style.whiteSpace='pre-wrap';p.textContent=lesson?.[key]||'';if(editing&&tab!=='key'){p.contentEditable='true';p.addEventListener('input',()=>lesson[key]=p.innerText);}box.append(h,p);$('edit-lesson').textContent=editing?'Done editing':'Edit text';$('edit-hint').textContent=editing?'Select text to revise the draft.':'Make this plan yours.';}
-function renderLesson(){if(!lesson)return;$('empty-state').hidden=true;$('result').hidden=false;$('output-badge').textContent='READY TO ADAPT';$('result-title').textContent=lesson.title;$('result-summary').textContent=gradeLabel(selected.grade)+' · '+selected.code+' · '+$('minutes').value+' minutes';$('alignment-note').textContent='AI-generated instructional draft based on the exact standard wording selected from your standards database. Review alignment, examples, and answers before teaching.';$('result-chips').replaceChildren(...[gradeLabel(selected.grade),selected.code,'Lesson Plan + Student Practice'].map(t=>{const n=document.createElement('span');n.className='chip';n.textContent=t;return n;}));renderTab();}
+function chooseStandard(s){selected=s;$('standard').value=s.code;$('standard-select').value=s.code;$('standard-preview').innerHTML='<strong>'+esc(s.code)+' · '+esc(s.title||'Standard')+'</strong><br>'+esc(s.wording)+'<br><small>'+esc(s.framework)+' · '+esc(s.jurisdiction)+' · '+esc(s.strand)+'</small>';$('standard-preview').append(document.createElement('br'));sourceLink($('standard-preview'),s);$('generate').disabled=false;}
+function currentTab(){document.querySelectorAll('[data-tab]').forEach(b=>{b.classList.toggle('selected',b.dataset.tab===tab);b.setAttribute('aria-selected',String(b.dataset.tab===tab));});$('lesson-content').setAttribute('aria-labelledby','tab-'+tab);}
+function plainInline(s){return String(s||'').replace(/\*\*(.+?)\*\*|__(.+?)__/g,(_,a,b)=>a||b);}
+function lessonLine(raw){
+ const t=raw.trim();
+ if(!t)return {type:'blank',text:''};
+ let m=t.match(/^#{1,6}\s+(.+?)\s*#*$/);
+ if(m)return {type:'heading',text:plainInline(m[1])};
+ m=t.match(/^\*\*([^*]+)\*\*\s*:?\s*$/)||t.match(/^__([^_]+)__\s*:?\s*$/);
+ if(m)return {type:'heading',text:m[1].replace(/:$/,'')};
+ m=t.match(/^[-*•▪]\s+(.+)$/);if(m)return {type:'bullet',text:m[1]};
+ m=t.match(/^(\d+)[.)]\s+(.+)$/);if(m)return {type:'number',text:m[2],number:Number(m[1])};
+ if(t.length<=100&&(/^[A-Z][A-Z0-9 /&()·–—'-]{4,}:?$/.test(t)||/^(?:standard(?: and unpacking)?|learning target[s]?|success criteria|materials(?: and preparation)?|before you teach|model(?:ing)?(?: and think.aloud)?|guided practice|collaborative practice|independent practice|lesson sequence|assessment|exit ticket|answer key|directions|worked examples?|student self.check|teacher reflection|differentiation|verification note|next steps)(?:\s*[·–—-]\s*\d+\s*min(?:utes)?)?:?$/i.test(t)))return {type:'heading',text:t.replace(/:$/,'')};
+ return {type:'paragraph',text:t};
+}
+function inlineMarkup(parent,text){
+ const s=String(text||''),pattern=/\*\*(.+?)\*\*|__(.+?)__/g;let start=0;
+ for(const match of s.matchAll(pattern)){parent.append(document.createTextNode(s.slice(start,match.index)));const strong=document.createElement('strong');strong.textContent=match[1]||match[2];parent.append(strong);start=match.index+match[0].length;}
+ parent.append(document.createTextNode(s.slice(start)));
+}
+function renderFormatted(box,raw){
+ let block=null,list=null,listType='',nextNumber=0;
+ function section(title){block=document.createElement('section');block.className='lesson-block';if(title){const heading=document.createElement('h4');heading.textContent=title;block.append(heading);}box.append(block);list=null;listType='';}
+ for(const rawLine of String(raw||'').replace(/\r/g,'').split('\n')){
+  const row=lessonLine(rawLine);
+  if(row.type==='blank'){list=null;listType='';continue;}
+  if(row.type==='heading'){section(row.text);continue;}
+  if(!block)section('');
+  if(row.type==='bullet'||row.type==='number'){
+   const tag=row.type==='number'?'ol':'ul';
+   if(!list||tag!==listType||(tag==='ol'&&row.number!==nextNumber)){list=document.createElement(tag);if(tag==='ol')list.start=row.number;listType=tag;block.append(list);}
+   const li=document.createElement('li');inlineMarkup(li,row.text);list.append(li);if(tag==='ol')nextNumber=row.number+1;
+  }else{list=null;listType='';const p=document.createElement('p');inlineMarkup(p,row.text);block.append(p);}
+ }
+}
+function validSource(url){try{const u=new URL(url);return u.protocol==='https:'?u.href:'';}catch{return '';}}
+function sourceLink(target,record){const url=validSource(record?.official_url);if(!url)return;const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='View official '+(record.code||'standard')+' source ↗';target.append(a);}
+function renderTab(){
+ currentTab();const key=tab==='plan'?'teacher':tab==='practice'?'practice':'key',box=$('lesson-content');box.replaceChildren();box.dataset.format=tab;
+ const h=document.createElement('h3');h.className='lesson-tab-heading';h.textContent=tab==='plan'?'Lesson Plan':tab==='practice'?'Student Practice':'Teacher Key';box.append(h);
+ if(editing){const input=document.createElement('textarea');input.className='lesson-editor';input.setAttribute('aria-label','Edit '+h.textContent+'; use Markdown headings and lists');input.value=lesson?.[key]||'';input.addEventListener('input',()=>lesson[key]=input.value);box.append(input);input.focus();}else{renderFormatted(box,lesson?.[key]||'');}
+ $('edit-lesson').textContent=editing?'Done editing':'Edit text';$('edit-hint').textContent=editing?'Use ## for headings, - for bullets, and **bold** for emphasis.':'Make this plan yours.';
+}
+function renderLesson(){if(!lesson)return;const record=lesson.standard;$('empty-state').hidden=true;$('result').hidden=false;$('output-badge').textContent='READY TO ADAPT';$('result-title').textContent=lesson.title;$('result-summary').textContent=gradeLabel(record.grade)+' · '+record.code+' · '+lesson.minutes+' minutes';$('alignment-note').textContent='AI-generated instructional draft based on the exact standard wording selected from your standards database. Review alignment, examples, and answers before teaching.';$('result-chips').replaceChildren(...[gradeLabel(record.grade),record.code,'Lesson Plan · Student Practice · Teacher Key'].map(t=>{const n=document.createElement('span');n.className='chip';n.textContent=t;return n;}));$('lesson-sources').replaceChildren();sourceLink($('lesson-sources'),record);renderTab();}
 async function generate(){if(!selected||selected.code.toLowerCase()!==$('standard').value.trim().toLowerCase()){await searchStandards();}if(!selected){error('Choose a standard from the database results first.');return;}$('form-error').hidden=true;$('generate').disabled=true;$('generate').querySelector('span').textContent='Building your lesson…';$('output-badge').textContent='BUILDING LESSON';$('output-subtitle').textContent='Creating your lesson for '+selected.code+'…';status('Creating your Lesson Plan, Student Practice, and Teacher Key…');
- try{const body={grade:gradeLabel(selected.grade),subject:selected.subject||'ELA',framework:selected.framework,code:selected.code,standard:selected.wording,duration:$('minutes').value+' minutes',scope:'One focused lesson',focus:$('focus')?.value||'Address the selected standard',materials:$('teacher-notes')?.value||'',supports:{eld:$('support-eld').checked,scaffold:$('support-scaffold').checked,extend:$('support-extend').checked}};
- const r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}),d=await r.json();if(!r.ok)throw new Error(d.error||'Generation failed.');lesson={title:d.title||selected.title||selected.code,teacher:d.teacher,practice:d.practice,key:d.key};tab='plan';editing=false;renderLesson();$('output-subtitle').textContent='Lesson Plan, Student Practice, and Teacher Key are ready.';status('Your three lesson sections are ready to review and download.');
+ try{const requestStandard={...selected},requestMinutes=$('minutes').value;const body={grade:gradeLabel(requestStandard.grade),subject:requestStandard.subject||'ELA',framework:requestStandard.framework,code:requestStandard.code,standard:requestStandard.wording,duration:requestMinutes+' minutes',scope:'One focused lesson',focus:$('focus')?.value||'Address the selected standard',materials:$('teacher-notes')?.value||'',supports:{eld:$('support-eld').checked,scaffold:$('support-scaffold').checked,extend:$('support-extend').checked}};
+ const r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}),d=await r.json();if(!r.ok)throw new Error(d.error||'Generation failed.');lesson={title:d.title||requestStandard.title||requestStandard.code,teacher:d.teacher,practice:d.practice,key:d.key,standard:requestStandard,minutes:requestMinutes};tab='plan';editing=false;renderLesson();$('output-subtitle').textContent='Lesson Plan, Student Practice, and Teacher Key are ready.';status('Your three lesson sections are ready to review and download.');
  }catch(e){error(e.message);$('output-badge').textContent=lesson?'READY TO ADAPT':'LESSON PREVIEW';$('output-subtitle').textContent='Please try generating again.';status('The lesson could not be generated. Your selected standard is still here.');}finally{$('generate').disabled=false;$('generate').querySelector('span').textContent='Generate my lesson';}}
 $('lesson-form').addEventListener('submit',e=>{e.preventDefault();generate();});
 $('grade').addEventListener('change',()=>{selected=null;$('standard').value='';$('standard-select').replaceChildren(new Option('Loading standards…',''));searchStandards();});
@@ -238,13 +311,13 @@ async function campaign(){page('create');$('grade').value='4';$('standard').valu
 $('campaign-example').addEventListener('click',campaign);$('empty-example').addEventListener('click',campaign);
 function page(name){document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!=='page-'+name);document.querySelectorAll('.nav[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));$('page-label').textContent=name==='create'?'Lesson studio':name==='library'?'Standards library':name==='saved'?'My saved lessons':'How this works';}
 document.querySelectorAll('.nav[data-page]').forEach(b=>b.addEventListener('click',()=>{page(b.dataset.page);if(b.dataset.page==='create')$('workspace').scrollIntoView();}));
-$('library-search').addEventListener('input',async()=>{const q=$('library-search').value.trim(),grid=$('library-grid');grid.replaceChildren();if(!q){grid.textContent='Search the full standards database by code or skill.';return;}try{const r=await fetch('/api/standards?subject=ELA&framework=CCSS&limit=100&q='+encodeURIComponent(q)),d=await r.json();(d.standards||[]).forEach(s=>{const a=document.createElement('article');a.className='card library-card';a.innerHTML='<span class="chip">'+esc(gradeLabel(s.grade))+' · '+esc(s.code)+'</span><h3>'+esc(s.title)+'</h3><p>'+esc(s.wording)+'</p><button class="outline">Use this standard →</button>';a.querySelector('button').addEventListener('click',()=>{page('create');$('grade').value=s.grade;selected=s;$('standard').value=s.code;$('standard-select').value=s.code;chooseStandard(s);$('workspace').scrollIntoView({behavior:'smooth'});});grid.append(a);});if(!grid.children.length)grid.textContent='No matches in the standards database.';}catch(e){grid.textContent=e.message;}});
+$('library-search').addEventListener('input',async()=>{const q=$('library-search').value.trim(),grid=$('library-grid');grid.replaceChildren();if(!q){grid.textContent='Search the full standards database by code or skill.';return;}try{const r=await fetch('/api/standards?subject=ELA&framework=CCSS&limit=100&q='+encodeURIComponent(q)),d=await r.json();(d.standards||[]).forEach(s=>{const a=document.createElement('article');a.className='card library-card';a.innerHTML='<span class="chip">'+esc(gradeLabel(s.grade))+' · '+esc(s.code)+'</span><h3>'+esc(s.title)+'</h3><p>'+esc(s.wording)+'</p><button class="outline">Use this standard →</button>';a.querySelector('button').addEventListener('click',()=>{page('create');$('grade').value=s.grade;selected=s;$('standard').value=s.code;$('standard-select').value=s.code;chooseStandard(s);$('workspace').scrollIntoView({behavior:'smooth'});});sourceLink(a,s);grid.append(a);});if(!grid.children.length)grid.textContent='No matches in the standards database.';}catch(e){grid.textContent=e.message;}});
 $('edit-lesson').addEventListener('click',()=>{editing=!editing;renderTab();});
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;editing=false;renderTab();}));
-function fullText(){return ['CHALK & ROOTS',lesson.title,gradeLabel(selected.grade)+' · '+selected.code,'LESSON PLAN',lesson.teacher,'STUDENT PRACTICE',lesson.practice,'TEACHER KEY',lesson.key].join('\n\n');}
+function fullText(){return ['CHALK & ROOTS',lesson.title,gradeLabel(lesson.standard.grade)+' · '+lesson.standard.code,'LESSON PLAN',lesson.teacher,'STUDENT PRACTICE',lesson.practice,'TEACHER KEY',lesson.key,'OFFICIAL STANDARD SOURCE',validSource(lesson.standard.official_url)].join('\n\n');}
 $('copy-lesson').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(fullText());status('Lesson copied.');}catch{error('Copy was blocked by the browser.');}});
-$('download-lesson').addEventListener('click',()=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([fullText()],{type:'text/plain'}));a.href=u;a.download='Chalk_Roots_'+selected.code+'_lesson.txt';a.click();URL.revokeObjectURL(u);});
-$('save-lesson').addEventListener('click',()=>{try{const all=JSON.parse(localStorage.getItem('cr-lessons')||'[]');all.unshift({title:lesson.title,code:selected.code,teacher:lesson.teacher,practice:lesson.practice,key:lesson.key});localStorage.setItem('cr-lessons',JSON.stringify(all.slice(0,30)));status('Lesson saved on this device.');}catch{status('Could not save on this device.');}});
+$('download-lesson').addEventListener('click',()=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([fullText()],{type:'text/plain'}));a.href=u;a.download='Chalk_Roots_'+lesson.standard.code+'_lesson.txt';a.click();URL.revokeObjectURL(u);});
+$('save-lesson').addEventListener('click',()=>{try{const all=JSON.parse(localStorage.getItem('cr-lessons')||'[]');all.unshift({title:lesson.title,code:lesson.standard.code,teacher:lesson.teacher,practice:lesson.practice,key:lesson.key});localStorage.setItem('cr-lessons',JSON.stringify(all.slice(0,30)));status('Lesson saved on this device.');}catch{status('Could not save on this device.');}});
 $('print-lesson').addEventListener('click',()=>{
  if(!lesson)return;
  try{
@@ -278,18 +351,18 @@ $('print-lesson').addEventListener('click',()=>{
    }
   };
   const writeSection=(heading,body)=>{
-   if(String(heading).toLowerCase()==='Student Practice')nextPage();
+   if(heading!=='Lesson Plan')nextPage();
    writeLine(heading,{font:'times',style:'bold',size:17,color:[41,77,61],leading:23});
    y+=7;
    const rows=String(body||'').replace(/\r/g,'').split('\n');
    for(const raw of rows){
     const line=raw.trim();
     if(!line){y+=5;continue;}
-    const markdownHeading=line.match(/^#{1,3}\s+(.+)$/);
+    const parsed=lessonLine(line);const markdownHeading=parsed.type==='heading'?['',parsed.text]:null;
     const numberedHeading=line.match(/^(\d+[\.\)]\s+.+)$/);
-    const bullet=line.match(/^[-*]\s+(.+)$/);
+    const bullet=parsed.type==='bullet'?['',plainInline(parsed.text)]:null;
     if(markdownHeading){
-     y+=2;writeLine(markdownHeading[1],{font:'helvetica',style:'bold',size:11.5,color:[41,77,61],leading:16});
+     y+=2;writeLine(markdownHeading[1],{font:'helvetica',style:'bold',size:12.5,color:[41,77,61],leading:18});
     }else if(numberedHeading){
      writeLine(numberedHeading[1],{style:'bold',size:10.5,color:[74,52,40],leading:15});
     }else if(bullet){
@@ -309,7 +382,7 @@ $('print-lesson').addEventListener('click',()=>{
   pdf.text('Lesson Plan, Student Practice, and Teacher Key',margin,y+2);y+=27;
   writeSection('Lesson Plan',lesson.teacher);
   writeSection('Student Practice',lesson.practice);
-  writeSection('Teacher Key',lesson.key);
+  writeSection('Teacher Key',lesson.key);const official=validSource(lesson.standard.official_url);if(official){y+=10;writeLine('Official standard source: '+official,{size:9.5,color:[41,77,61]});}
   const total=pdf.internal.getNumberOfPages();
   for(let page=1;page<=total;page++){
    pdf.setPage(page);pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.setTextColor(113,103,95);
@@ -336,7 +409,7 @@ $('download-pptx').addEventListener('click',async()=>{
   const clean=s=>String(s||'').replace(/\r/g,'').replace(/\*\*(.*?)\*\*/g,'$1').replace(/__(.*?)__/g,'$1').trim();
   const splitSections=raw=>{
    const rows=String(raw||'').replace(/\r/g,'').split('\n'),out=[];let cur={title:'Lesson notes',body:[]};
-   for(const row of rows){const m=row.trim().match(/^#{1,3}\s+(.+)$/);if(m){if(cur.body.length)out.push(cur);cur={title:clean(m[1]),body:[]};}else if(row.trim())cur.body.push(row.trim());}
+   for(const row of rows){const part=lessonLine(row);if(part.type==='heading'){if(cur.body.length)out.push(cur);cur={title:clean(part.text),body:[]};}else if(row.trim())cur.body.push(row.trim());}
    if(cur.body.length)out.push(cur);return out;
   };
   const classify=t=>{const s=t.toLowerCase();
@@ -362,7 +435,7 @@ $('download-pptx').addEventListener('click',async()=>{
    s.addText('TEACHER PLAN  +  STUDENT HANDOUT',{x:1.05,y:6.2,w:8,h:.3,fontFace:'Aptos',fontSize:10,bold:true,charSpacing:1,color:C.muted,margin:0});
   };
   const addSlide=(title,body,kind='content')=>{
-   const s=pptx.addSlide('ROOTS');s.addText(names[kind]||title,{x:.62,y:.78,w:11.95,h:.62,fontFace:'Georgia',fontSize:25,bold:true,color:C.forest,margin:0,fit:'shrink'});
+   const s=pptx.addSlide('ROOTS');s.addText(title,{x:.62,y:.78,w:11.95,h:.62,fontFace:'Georgia',fontSize:25,bold:true,color:C.forest,margin:0,fit:'shrink'});
    s.addShape(pptx.ShapeType.line,{x:.65,y:1.53,w:12,h:0,line:{color:C.gold,width:1.4}});
    const items=String(body||'').split('\n').map(clean).filter(Boolean);
    if(kind==='objective'){
@@ -383,10 +456,10 @@ $('download-pptx').addEventListener('click',async()=>{
   const addSections=(raw,label)=>{
    const parts=splitSections(raw);
    if(!parts.length){addSlide(label,'Use the editable lesson content to guide instruction.');return;}
-   parts.forEach(p=>{const kind=classify(p.title),cap=7;for(let i=0;i<p.body.length;i+=cap)addSlide(p.title,p.body.slice(i,i+cap).join('\n'),kind);});
+   parts.forEach(p=>{const kind=label==='Teacher Key'?'teacher':classify(p.title),cap=kind==='objective'?4:5;for(let i=0;i<p.body.length;i+=cap)addSlide(label+' — '+p.title,p.body.slice(i,i+cap).join('\n'),kind);});
   };
   addCover();
-  addSlide('Learning objective','I can '+(lesson.title||'meet today’s learning goal')+'.','objective');
+  
   addSections(lesson.teacher,'Lesson Plan');
   addSections(lesson.practice,'Student Practice');
   addSections(lesson.key,'Teacher Key');
